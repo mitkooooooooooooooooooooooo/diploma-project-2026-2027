@@ -47,8 +47,7 @@ namespace VetDoc.Data
         {
             builder.Entity<IdentityRole>().HasData(
                 new IdentityRole { Id = "1", Name = "Admin", NormalizedName = "ADMIN", ConcurrencyStamp = "1" },
-                new IdentityRole { Id = "2", Name = "Vet", NormalizedName = "VET", ConcurrencyStamp = "2" },
-                new IdentityRole { Id = "3", Name = "Owner", NormalizedName = "OWNER", ConcurrencyStamp = "3" }
+                new IdentityRole { Id = "2", Name = "Client", NormalizedName = "CLIENT", ConcurrencyStamp = "2" }
             );
         }
 
