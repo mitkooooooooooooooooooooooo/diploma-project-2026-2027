@@ -16,6 +16,7 @@ namespace VetDoc.Data
         public DbSet<Vet> Vets { get; set; }
         public DbSet<Pet> Pets { get; set; }
         public DbSet<Appointment> Appointments { get; set; }
+        public DbSet<Service> Services { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -41,6 +42,7 @@ namespace VetDoc.Data
             SeedRoles(builder);
             SeedClinics(builder);
             SeedVets(builder);
+            SeedServices(builder);
         }
 
         private static void SeedRoles(ModelBuilder builder)
@@ -77,6 +79,17 @@ namespace VetDoc.Data
                           WorkStart = new TimeSpan(8, 0, 0), WorkEnd = new TimeSpan(16, 0, 0), ClinicId = 4 },
                 new Vet { Id = 6, FirstName = "Десислава", LastName = "Иванова", Specialty = "Дентална медицина", AnimalTypes = "Кучета, Котки",
                           WorkStart = new TimeSpan(9, 0, 0), WorkEnd = new TimeSpan(17, 0, 0), ClinicId = 5 }
+            );
+        }
+
+        private static void SeedServices(ModelBuilder builder)
+        {
+            builder.Entity<Service>().HasData(
+                new Service { Id = 1, Name = "Профилактичен преглед" },
+                new Service { Id = 2, Name = "Ваксинация" },
+                new Service { Id = 3, Name = "Обезпаразитяване" },
+                new Service { Id = 4, Name = "Кастрация" },
+                new Service { Id = 5, Name = "Консултация" }
             );
         }
     }

@@ -18,5 +18,8 @@ namespace VetDoc.Models
 
         public int PetId { get; set; }
         public Pet Pet { get; set; } = null!;
+
+        public int ServiceId { get; set; }
+        public Service Service { get; set; } = null!;
     }
 }

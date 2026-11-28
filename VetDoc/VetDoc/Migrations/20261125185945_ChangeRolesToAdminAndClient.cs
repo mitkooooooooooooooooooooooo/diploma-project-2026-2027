@@ -4,8 +4,10 @@
 
 namespace VetDoc.Migrations
 {
+    /// <inheritdoc />
     public partial class ChangeRolesToAdminAndClient : Migration
     {
+        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DeleteData(
@@ -21,6 +23,7 @@ namespace VetDoc.Migrations
                 values: new object[] { "Client", "CLIENT" });
         }
 
+        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.UpdateData(
