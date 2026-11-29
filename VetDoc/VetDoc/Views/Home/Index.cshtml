@@ -1,8 +1,85 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model List<VetDoc.Models.Service>
+@{
+    ViewData["Title"] = "Начало";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="side-lines">
+<section class="hero text-center mb-5">
+    <h1 class="display-5 fw-bold">Намерете ветеринарна клиника и запазете час онлайн</h1>
+    <p class="lead">Ветеринарни клиники в София на едно място – бързо, лесно и без телефонни обаждания.</p>
+
+    <div class="search-box">
+        <form class="row g-2" asp-controller="Appointments" asp-action="Create" method="get">
+            <div class="col-md-8">
+                <select class="form-select form-select-lg" name="clinicId">
+                    @foreach (var clinic in ViewBag.Clinics)
+                    {
+                        <option value="@clinic.Id">@clinic.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4 d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Търси</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="row text-center mb-5">
+    <div class="col-md-4">
+        <div class="stat-number">@ViewBag.Clinics.Count</div>
+        <div class="text-muted">клиники</div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-number">VetDoc</div>
+        <div class="text-muted">ветеринарни грижи онлайн</div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-number">@Model.Count</div>
+        <div class="text-muted">услуги</div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="text-center mb-4">Как работи</h2>
+    <div class="row text-center">
+        <div class="col-md-4 mb-3">
+            <div class="step-number">1</div>
+            <h5>Изберете услуга</h5>
+            <p class="text-muted">Преглед, ваксинация, кастрация и други.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="step-number">2</div>
+            <h5>Изберете клиника и час</h5>
+            <p class="text-muted">Вижте свободните часове в календара.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="step-number">3</div>
+            <h5>Получете потвърждение</h5>
+            <p class="text-muted">Клиниката потвърждава вашата заявка.</p>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="text-center mb-4">Услуги</h2>
+    <div class="row">
+        @foreach (var service in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card service-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-0">@service.Name</h5>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="call-to-action text-center mb-5">
+    <h3 class="mb-3">Готови ли сте да запазите час?</h3>
+    <a class="btn btn-primary btn-lg me-2" asp-controller="Appointments" asp-action="Create">Запази час</a>
+    <a class="btn btn-outline-primary btn-lg" asp-controller="Clinics" asp-action="Index">Виж клиниките</a>
+</section>
 </div>

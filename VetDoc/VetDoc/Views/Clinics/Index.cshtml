@@ -8,7 +8,6 @@
         <th>Град</th>
         <th>Адрес</th>
         <th>Телефон</th>
-        <th>Лекари</th>
     </tr>
     @foreach (var clinic in Model)
     {
@@ -17,7 +16,6 @@
             <td>@clinic.City</td>
             <td>@clinic.Address</td>
             <td>@clinic.Phone</td>
-            <td>@clinic.Vets.Count</td>
         </tr>
     }
 </table>

@@ -90,71 +90,6 @@ namespace VetDoc.Migrations
                     b.ToTable("AspNetRoleClaims", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<int>("AccessFailedCount")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("NormalizedEmail")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("NormalizedUserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("SecurityStamp")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("UserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedEmail")
-                        .HasDatabaseName("EmailIndex");
-
-                    b.HasIndex("NormalizedUserName")
-                        .IsUnique()
-                        .HasDatabaseName("UserNameIndex")
-                        .HasFilter("[NormalizedUserName] IS NOT NULL");
-
-                    b.ToTable("AspNetUsers", (string)null);
-                });
-
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
                     b.Property<int>("Id")
@@ -240,6 +175,81 @@ namespace VetDoc.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("VetDoc.Models.ApplicationUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
             modelBuilder.Entity("VetDoc.Models.Appointment", b =>
                 {
                     b.Property<int>("Id")
@@ -247,6 +257,9 @@ namespace VetDoc.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClinicId")
+                        .HasColumnType("int");
 
                     b.Property<bool>("IsCancelled")
                         .HasColumnType("bit");
@@ -264,16 +277,13 @@ namespace VetDoc.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("VetId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("PetId");
 
                     b.HasIndex("ServiceId");
 
-                    b.HasIndex("VetId", "StartTime")
+                    b.HasIndex("ClinicId", "StartTime")
                         .IsUnique()
                         .HasFilter("[IsCancelled] = 0");
 
@@ -317,40 +327,40 @@ namespace VetDoc.Migrations
                             Id = 1,
                             Address = "ул. Витоша 15",
                             City = "София",
-                            Name = "Ветклиника Здраве",
-                            Phone = "0888100100"
+                            Name = "Многопрофилна клиника",
+                            Phone = "02 000 0001"
                         },
                         new
                         {
                             Id = 2,
-                            Address = "бул. Марица 22",
-                            City = "Пловдив",
-                            Name = "Ветклиника Лапичка",
-                            Phone = "0888200200"
+                            Address = "бул. България 22",
+                            City = "София",
+                            Name = "Дерматологична клиника",
+                            Phone = "02 000 0002"
                         },
                         new
                         {
                             Id = 3,
-                            Address = "ул. Приморска 8",
-                            City = "Варна",
-                            Name = "Ветклиника Морско",
-                            Phone = "0888300300"
+                            Address = "ул. Граф Игнатиев 8",
+                            City = "София",
+                            Name = "Ортопедична клиника",
+                            Phone = "02 000 0003"
                         },
                         new
                         {
                             Id = 4,
-                            Address = "ул. Александровска 40",
-                            City = "Бургас",
-                            Name = "Ветклиника Св. Франциск",
-                            Phone = "0888400400"
+                            Address = "бул. Черни връх 40",
+                            City = "София",
+                            Name = "Очна клиника",
+                            Phone = "02 000 0004"
                         },
                         new
                         {
                             Id = 5,
-                            Address = "ул. Борисова 12",
-                            City = "Русе",
-                            Name = "Ветклиника Дунав",
-                            Phone = "0888500500"
+                            Address = "ул. Оборище 12",
+                            City = "София",
+                            Name = "Кардиологична клиника",
+                            Phone = "02 000 0005"
                         });
                 });
 
@@ -369,6 +379,11 @@ namespace VetDoc.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<string>("Gender")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -382,6 +397,9 @@ namespace VetDoc.Migrations
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
+
+                    b.Property<double>("Weight")
+                        .HasColumnType("float");
 
                     b.HasKey("Id");
 
@@ -431,124 +449,27 @@ namespace VetDoc.Migrations
                         new
                         {
                             Id = 5,
-                            Name = "Консултация"
-                        });
-                });
-
-            modelBuilder.Entity("VetDoc.Models.Vet", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("AnimalTypes")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<int>("ClinicId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("Specialty")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<TimeSpan>("WorkEnd")
-                        .HasColumnType("time");
-
-                    b.Property<TimeSpan>("WorkStart")
-                        .HasColumnType("time");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ClinicId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("Vets");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AnimalTypes = "Кучета, Котки",
-                            ClinicId = 1,
-                            FirstName = "Иван",
-                            LastName = "Петров",
-                            Specialty = "Обща медицина",
-                            WorkEnd = new TimeSpan(0, 17, 0, 0, 0),
-                            WorkStart = new TimeSpan(0, 9, 0, 0, 0)
-                        },
-                        new
-                        {
-                            Id = 2,
-                            AnimalTypes = "Кучета, Котки",
-                            ClinicId = 1,
-                            FirstName = "Мария",
-                            LastName = "Георгиева",
-                            Specialty = "Хирургия",
-                            WorkEnd = new TimeSpan(0, 18, 0, 0, 0),
-                            WorkStart = new TimeSpan(0, 10, 0, 0, 0)
-                        },
-                        new
-                        {
-                            Id = 3,
-                            AnimalTypes = "Кучета, Котки",
-                            ClinicId = 2,
-                            FirstName = "Георги",
-                            LastName = "Димитров",
-                            Specialty = "Дерматология",
-                            WorkEnd = new TimeSpan(0, 15, 0, 0, 0),
-                            WorkStart = new TimeSpan(0, 9, 0, 0, 0)
-                        },
-                        new
-                        {
-                            Id = 4,
-                            AnimalTypes = "Птици, Гризачи, Влечуги",
-                            ClinicId = 3,
-                            FirstName = "Елена",
-                            LastName = "Николова",
-                            Specialty = "Екзотични животни",
-                            WorkEnd = new TimeSpan(0, 19, 0, 0, 0),
-                            WorkStart = new TimeSpan(0, 11, 0, 0, 0)
-                        },
-                        new
-                        {
-                            Id = 5,
-                            AnimalTypes = "Кучета, Котки, Зайци",
-                            ClinicId = 4,
-                            FirstName = "Петър",
-                            LastName = "Стоянов",
-                            Specialty = "Обща медицина",
-                            WorkEnd = new TimeSpan(0, 16, 0, 0, 0),
-                            WorkStart = new TimeSpan(0, 8, 0, 0, 0)
+                            Name = "Поставяне на микрочип и паспорт"
                         },
                         new
                         {
                             Id = 6,
-                            AnimalTypes = "Кучета, Котки",
-                            ClinicId = 5,
-                            FirstName = "Десислава",
-                            LastName = "Иванова",
-                            Specialty = "Дентална медицина",
-                            WorkEnd = new TimeSpan(0, 17, 0, 0, 0),
-                            WorkStart = new TimeSpan(0, 9, 0, 0, 0)
+                            Name = "Ехография"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Рентген"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Изследвания"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Друго"
                         });
                 });
 
@@ -563,7 +484,7 @@ namespace VetDoc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("VetDoc.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -572,7 +493,7 @@ namespace VetDoc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("VetDoc.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -587,7 +508,7 @@ namespace VetDoc.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("VetDoc.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -596,7 +517,7 @@ namespace VetDoc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("VetDoc.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -605,6 +526,12 @@ namespace VetDoc.Migrations
 
             modelBuilder.Entity("VetDoc.Models.Appointment", b =>
                 {
+                    b.HasOne("VetDoc.Models.Clinic", "Clinic")
+                        .WithMany("Appointments")
+                        .HasForeignKey("ClinicId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("VetDoc.Models.Pet", "Pet")
                         .WithMany("Appointments")
                         .HasForeignKey("PetId")
@@ -617,23 +544,17 @@ namespace VetDoc.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("VetDoc.Models.Vet", "Vet")
-                        .WithMany("Appointments")
-                        .HasForeignKey("VetId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("Clinic");
 
                     b.Navigation("Pet");
 
                     b.Navigation("Service");
-
-                    b.Navigation("Vet");
                 });
 
             modelBuilder.Entity("VetDoc.Models.Pet", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Owner")
-                        .WithMany()
+                    b.HasOne("VetDoc.Models.ApplicationUser", "Owner")
+                        .WithMany("Pets")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -641,26 +562,14 @@ namespace VetDoc.Migrations
                     b.Navigation("Owner");
                 });
 
-            modelBuilder.Entity("VetDoc.Models.Vet", b =>
+            modelBuilder.Entity("VetDoc.Models.ApplicationUser", b =>
                 {
-                    b.HasOne("VetDoc.Models.Clinic", "Clinic")
-                        .WithMany("Vets")
-                        .HasForeignKey("ClinicId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
-
-                    b.Navigation("Clinic");
-
-                    b.Navigation("User");
+                    b.Navigation("Pets");
                 });
 
             modelBuilder.Entity("VetDoc.Models.Clinic", b =>
                 {
-                    b.Navigation("Vets");
+                    b.Navigation("Appointments");
                 });
 
             modelBuilder.Entity("VetDoc.Models.Pet", b =>
@@ -669,11 +578,6 @@ namespace VetDoc.Migrations
                 });
 
             modelBuilder.Entity("VetDoc.Models.Service", b =>
-                {
-                    b.Navigation("Appointments");
-                });
-
-            modelBuilder.Entity("VetDoc.Models.Vet", b =>
                 {
                     b.Navigation("Appointments");
                 });

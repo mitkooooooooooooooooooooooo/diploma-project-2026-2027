@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using VetDoc.Data;
 
 namespace VetDoc.Controllers
@@ -15,9 +14,7 @@ namespace VetDoc.Controllers
 
         public IActionResult Index()
         {
-            var clinics = _context.Clinics
-                .Include(c => c.Vets)
-                .ToList();
+            var clinics = _context.Clinics.ToList();
 
             return View(clinics);
         }

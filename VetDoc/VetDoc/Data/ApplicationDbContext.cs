@@ -5,7 +5,7 @@ using VetDoc.Models;
 
 namespace VetDoc.Data
 {
-    public class ApplicationDbContext : IdentityDbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
@@ -13,7 +13,6 @@ namespace VetDoc.Data
         }
 
         public DbSet<Clinic> Clinics { get; set; }
-        public DbSet<Vet> Vets { get; set; }
         public DbSet<Pet> Pets { get; set; }
         public DbSet<Appointment> Appointments { get; set; }
         public DbSet<Service> Services { get; set; }
@@ -23,14 +22,14 @@ namespace VetDoc.Data
             base.OnModelCreating(builder);
 
             builder.Entity<Appointment>()
-                .HasIndex(a => new { a.VetId, a.StartTime })
+                .HasIndex(a => new { a.ClinicId, a.StartTime })
                 .IsUnique()
                 .HasFilter("[IsCancelled] = 0");
 
             builder.Entity<Appointment>()
-                .HasOne(a => a.Vet)
-                .WithMany(v => v.Appointments)
-                .HasForeignKey(a => a.VetId)
+                .HasOne(a => a.Clinic)
+                .WithMany(c => c.Appointments)
+                .HasForeignKey(a => a.ClinicId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.Entity<Appointment>()
@@ -41,7 +40,6 @@ namespace VetDoc.Data
 
             SeedRoles(builder);
             SeedClinics(builder);
-            SeedVets(builder);
             SeedServices(builder);
         }
 
@@ -56,29 +54,11 @@ namespace VetDoc.Data
         private static void SeedClinics(ModelBuilder builder)
         {
             builder.Entity<Clinic>().HasData(
-                new Clinic { Id = 1, Name = "Ветклиника Здраве", City = "София", Address = "ул. Витоша 15", Phone = "0888100100" },
-                new Clinic { Id = 2, Name = "Ветклиника Лапичка", City = "Пловдив", Address = "бул. Марица 22", Phone = "0888200200" },
-                new Clinic { Id = 3, Name = "Ветклиника Морско", City = "Варна", Address = "ул. Приморска 8", Phone = "0888300300" },
-                new Clinic { Id = 4, Name = "Ветклиника Св. Франциск", City = "Бургас", Address = "ул. Александровска 40", Phone = "0888400400" },
-                new Clinic { Id = 5, Name = "Ветклиника Дунав", City = "Русе", Address = "ул. Борисова 12", Phone = "0888500500" }
-            );
-        }
-
-        private static void SeedVets(ModelBuilder builder)
-        {
-            builder.Entity<Vet>().HasData(
-                new Vet { Id = 1, FirstName = "Иван", LastName = "Петров", Specialty = "Обща медицина", AnimalTypes = "Кучета, Котки",
-                          WorkStart = new TimeSpan(9, 0, 0), WorkEnd = new TimeSpan(17, 0, 0), ClinicId = 1 },
-                new Vet { Id = 2, FirstName = "Мария", LastName = "Георгиева", Specialty = "Хирургия", AnimalTypes = "Кучета, Котки",
-                          WorkStart = new TimeSpan(10, 0, 0), WorkEnd = new TimeSpan(18, 0, 0), ClinicId = 1 },
-                new Vet { Id = 3, FirstName = "Георги", LastName = "Димитров", Specialty = "Дерматология", AnimalTypes = "Кучета, Котки",
-                          WorkStart = new TimeSpan(9, 0, 0), WorkEnd = new TimeSpan(15, 0, 0), ClinicId = 2 },
-                new Vet { Id = 4, FirstName = "Елена", LastName = "Николова", Specialty = "Екзотични животни", AnimalTypes = "Птици, Гризачи, Влечуги",
-                          WorkStart = new TimeSpan(11, 0, 0), WorkEnd = new TimeSpan(19, 0, 0), ClinicId = 3 },
-                new Vet { Id = 5, FirstName = "Петър", LastName = "Стоянов", Specialty = "Обща медицина", AnimalTypes = "Кучета, Котки, Зайци",
-                          WorkStart = new TimeSpan(8, 0, 0), WorkEnd = new TimeSpan(16, 0, 0), ClinicId = 4 },
-                new Vet { Id = 6, FirstName = "Десислава", LastName = "Иванова", Specialty = "Дентална медицина", AnimalTypes = "Кучета, Котки",
-                          WorkStart = new TimeSpan(9, 0, 0), WorkEnd = new TimeSpan(17, 0, 0), ClinicId = 5 }
+                new Clinic { Id = 1, Name = "Многопрофилна клиника", City = "София", Address = "ул. Витоша 15", Phone = "02 000 0001" },
+                new Clinic { Id = 2, Name = "Дерматологична клиника", City = "София", Address = "бул. България 22", Phone = "02 000 0002" },
+                new Clinic { Id = 3, Name = "Ортопедична клиника", City = "София", Address = "ул. Граф Игнатиев 8", Phone = "02 000 0003" },
+                new Clinic { Id = 4, Name = "Очна клиника", City = "София", Address = "бул. Черни връх 40", Phone = "02 000 0004" },
+                new Clinic { Id = 5, Name = "Кардиологична клиника", City = "София", Address = "ул. Оборище 12", Phone = "02 000 0005" }
             );
         }
 
@@ -89,7 +69,11 @@ namespace VetDoc.Data
                 new Service { Id = 2, Name = "Ваксинация" },
                 new Service { Id = 3, Name = "Обезпаразитяване" },
                 new Service { Id = 4, Name = "Кастрация" },
-                new Service { Id = 5, Name = "Консултация" }
+                new Service { Id = 5, Name = "Поставяне на микрочип и паспорт" },
+                new Service { Id = 6, Name = "Ехография" },
+                new Service { Id = 7, Name = "Рентген" },
+                new Service { Id = 8, Name = "Изследвания" },
+                new Service { Id = 9, Name = "Друго" }
             );
         }
     }

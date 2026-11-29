@@ -13,8 +13,8 @@ namespace VetDoc.Models
 
         public bool IsCancelled { get; set; }
 
-        public int VetId { get; set; }
-        public Vet Vet { get; set; } = null!;
+        public int ClinicId { get; set; }
+        public Clinic Clinic { get; set; } = null!;
 
         public int PetId { get; set; }
         public Pet Pet { get; set; } = null!;

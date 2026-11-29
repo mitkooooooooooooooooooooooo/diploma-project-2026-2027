@@ -1,21 +1,26 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using VetDoc.Data;
 using VetDoc.Models;
 
 namespace VetDoc.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly ApplicationDbContext _context;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ApplicationDbContext context)
         {
-            _logger = logger;
+            _context = context;
         }
 
         public IActionResult Index()
         {
-            return View();
+            var services = _context.Services.ToList();
+
+            ViewBag.Clinics = _context.Clinics.ToList();
+
+            return View(services);
         }
 
         public IActionResult Privacy()

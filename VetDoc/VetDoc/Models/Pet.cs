@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Identity;
 
 namespace VetDoc.Models
 {
@@ -16,11 +15,18 @@ namespace VetDoc.Models
         [StringLength(50)]
         public string? Breed { get; set; }
 
+        [Range(0, 50)]
         public int Age { get; set; }
+
+        [Range(0.1, 200)]
+        public double Weight { get; set; }
+
+        [Required, StringLength(10)]
+        public string Gender { get; set; } = null!;
 
         [Required]
         public string OwnerId { get; set; } = null!;
-        public IdentityUser Owner { get; set; } = null!;
+        public ApplicationUser Owner { get; set; } = null!;
 
         public List<Appointment> Appointments { get; set; } = new List<Appointment>();
     }

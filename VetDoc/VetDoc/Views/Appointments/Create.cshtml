@@ -1,0 +1,93 @@
+@using System.Globalization
+@{
+    ViewData["Title"] = "Запази час";
+    var bulgarian = new CultureInfo("bg-BG");
+    List<DateTime> busyTimes = ViewBag.BusyTimes;
+    List<VetDoc.Models.Pet> pets = ViewBag.Pets;
+    int? petId = ViewBag.PetId;
+}
+
+<h2 class="mb-4">Запази час</h2>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <form method="get">
+            <label class="form-label">Клиника</label>
+            <select class="form-select mb-3" name="clinicId" onchange="this.form.submit()">
+                @foreach (var clinic in ViewBag.Clinics)
+                {
+                    <option value="@clinic.Id" selected="@(clinic.Id == ViewBag.ClinicId)">@clinic.Name</option>
+                }
+            </select>
+
+            <label class="form-label">Любимец</label>
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <p><a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Action("Create", "Appointments", new { clinicId = ViewBag.ClinicId })">Влезте в профила си</a>, за да изберете любимец.</p>
+            }
+            else if (pets.Count == 0)
+            {
+                <p>Нямате добавен любимец. <a asp-controller="Pets" asp-action="Create">Добави любимец</a></p>
+            }
+            else
+            {
+                <select class="form-select mb-3" name="petId">
+                    @foreach (var pet in pets)
+                    {
+                        <option value="@pet.Id" selected="@(pet.Id == petId)">@pet.Name (@pet.Species)</option>
+                    }
+                </select>
+            }
+        </form>
+
+        <div class="mb-3">
+            <label class="form-label">Услуга</label>
+            <select class="form-select">
+                @foreach (var service in ViewBag.Services)
+                {
+                    <option>@service.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Причина за посещението</label>
+            <textarea class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="button" class="btn btn-primary w-100">Запази</button>
+    </div>
+
+    <div class="col-md-8">
+        <table class="table table-bordered text-center">
+            <tr>
+                <th>Час</th>
+                @for (int i = 0; i < 5; i++)
+                {
+                    var day = DateTime.Today.AddDays(i);
+                    <th>@day.ToString("dddd", bulgarian)<br />@day.ToString("dd.MM")</th>
+                }
+            </tr>
+            @for (var time = DateTime.Today.AddHours(9); time.Hour < 17; time = time.AddMinutes(30))
+            {
+                <tr>
+                    <td>@time.ToString("HH:mm")</td>
+                    @for (int i = 0; i < 5; i++)
+                    {
+                        var slot = time.AddDays(i);
+                        <td>
+                            @if (busyTimes.Contains(slot))
+                            {
+                                <button type="button" class="btn btn-secondary btn-sm" disabled>Зает</button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-outline-success btn-sm">Свободен</button>
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+        </table>
+    </div>
+</div>

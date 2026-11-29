@@ -18,6 +18,6 @@ namespace VetDoc.Models
         [StringLength(20)]
         public string? Phone { get; set; }
 
-        public List<Vet> Vets { get; set; } = new List<Vet>();
+        public List<Appointment> Appointments { get; set; } = new List<Appointment>();
     }
 }
