@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace VetDoc.Models
+namespace VetDoc.Data.Models
 {
     public class Appointment
     {

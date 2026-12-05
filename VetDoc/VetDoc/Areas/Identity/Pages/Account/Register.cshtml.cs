@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using VetDoc.Models;
+using VetDoc.Data.Models;
 
 namespace VetDoc.Areas.Identity.Pages.Account
 {

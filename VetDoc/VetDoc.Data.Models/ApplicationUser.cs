@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 
-namespace VetDoc.Models
+namespace VetDoc.Data.Models
 {
     public class ApplicationUser : IdentityUser
     {

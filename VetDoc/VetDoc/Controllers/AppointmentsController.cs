@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using VetDoc.Data;
-using VetDoc.Models;
+using VetDoc.Data.Models;
 
 namespace VetDoc.Controllers
 {
