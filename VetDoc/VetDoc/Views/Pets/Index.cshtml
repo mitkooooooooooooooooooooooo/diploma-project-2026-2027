@@ -8,13 +8,18 @@
     <a class="btn btn-primary" asp-action="Create">Добави любимец</a>
 </div>
 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
 @if (Model.Count == 0)
 {
     <p class="text-muted">Все още нямате добавени любимци.</p>
 }
 else
 {
-    <table class="table">
+    <table class="table align-middle">
         <tr>
             <th>Име</th>
             <th>Вид</th>
@@ -22,6 +27,7 @@ else
             <th>Пол</th>
             <th>Възраст</th>
             <th>Кг</th>
+            <th></th>
         </tr>
         @foreach (var pet in Model)
         {
@@ -32,6 +38,12 @@ else
                 <td>@pet.Gender</td>
                 <td>@pet.Age</td>
                 <td>@pet.Weight</td>
+                <td class="text-end">
+                    <a class="btn btn-outline-primary btn-sm" asp-action="Edit" asp-route-id="@pet.Id">Промени</a>
+                    <form asp-action="Delete" asp-route-id="@pet.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Да изтрия ли @pet.Name?')">Изтрий</button>
+                    </form>
+                </td>
             </tr>
         }
     </table>
