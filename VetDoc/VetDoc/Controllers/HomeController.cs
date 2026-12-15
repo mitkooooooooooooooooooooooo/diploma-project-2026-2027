@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using VetDoc.Data;
 using VetDoc.Models;
 
@@ -14,11 +15,11 @@ namespace VetDoc.Controllers
             _context = context;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var services = _context.Services.ToList();
+            var services = await _context.Services.ToListAsync();
 
-            ViewBag.Clinics = _context.Clinics.ToList();
+            ViewBag.Clinics = await _context.Clinics.ToListAsync();
 
             return View(services);
         }

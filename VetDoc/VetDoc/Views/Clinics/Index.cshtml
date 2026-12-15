@@ -19,3 +19,12 @@
         </tr>
     }
 </table>
+
+<h2 class="mt-5">Услуги</h2>
+
+<ul class="list-group mb-4">
+    @foreach (var service in ViewBag.Services)
+    {
+        <li class="list-group-item">@service.Name</li>
+    }
+</ul>
