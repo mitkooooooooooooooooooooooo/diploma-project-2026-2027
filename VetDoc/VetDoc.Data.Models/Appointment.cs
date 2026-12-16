@@ -11,7 +11,7 @@ namespace VetDoc.Data.Models
         [StringLength(300)]
         public string? Reason { get; set; }
 
-        public bool IsCancelled { get; set; }
+        public AppointmentStatus Status { get; set; }
 
         public int ClinicId { get; set; }
         public Clinic Clinic { get; set; } = null!;

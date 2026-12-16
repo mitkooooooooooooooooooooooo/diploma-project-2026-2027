@@ -1,0 +1,14 @@
+@model VetDoc.Data.Models.AppointmentStatus
+
+@if (Model == AppointmentStatus.Confirmed)
+{
+    <span class="badge bg-success">Потвърден</span>
+}
+else if (Model == AppointmentStatus.Rejected)
+{
+    <span class="badge bg-danger">Отказан</span>
+}
+else
+{
+    <span class="badge bg-warning text-dark">Чака потвърждение</span>
+}

@@ -1,7 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using VetDoc.Data;
 using VetDoc.Data.Models;
+using VetDoc.Services;
 
 namespace VetDoc.Controllers
 {
@@ -9,32 +12,65 @@ namespace VetDoc.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly AppointmentService _appointmentService;
 
-        public AppointmentsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+        public AppointmentsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, AppointmentService appointmentService)
         {
             _context = context;
             _userManager = userManager;
+            _appointmentService = appointmentService;
         }
 
-        public IActionResult Create(int? clinicId, int? petId)
+        [Authorize]
+        public async Task<IActionResult> Index()
         {
-            var clinics = _context.Clinics.ToList();
+            var userId = _userManager.GetUserId(User)!;
+            var appointments = await _appointmentService.GetForUserAsync(userId);
+
+            return View(appointments);
+        }
+
+        public async Task<IActionResult> Create(int? clinicId)
+        {
+            var clinics = await _context.Clinics.ToListAsync();
             var selectedId = clinicId ?? clinics.First().Id;
             var userId = _userManager.GetUserId(User);
             var firstDay = DateTime.Today;
-            var lastDay = firstDay.AddDays(5);
 
-            ViewBag.Services = _context.Services.ToList();
+            ViewBag.Services = await _context.Services.ToListAsync();
             ViewBag.Clinics = clinics;
             ViewBag.ClinicId = selectedId;
-            ViewBag.Pets = _context.Pets.Where(p => p.OwnerId == userId).ToList();
-            ViewBag.PetId = petId;
-            ViewBag.BusyTimes = _context.Appointments
-                .Where(a => a.ClinicId == selectedId && !a.IsCancelled && a.StartTime >= firstDay && a.StartTime < lastDay)
-                .Select(a => a.StartTime)
-                .ToList();
+            ViewBag.Pets = await _context.Pets.Where(p => p.OwnerId == userId).ToListAsync();
+            ViewBag.BusyTimes = await _appointmentService.GetBusyTimesAsync(selectedId, firstDay, firstDay.AddDays(5));
 
             return View();
+        }
+
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(int clinicId, int petId, int serviceId, string? reason, DateTime startTime)
+        {
+            var appointment = new Appointment
+            {
+                ClinicId = clinicId,
+                PetId = petId,
+                ServiceId = serviceId,
+                Reason = reason,
+                StartTime = startTime
+            };
+
+            var userId = _userManager.GetUserId(User)!;
+            var error = await _appointmentService.BookAsync(appointment, userId);
+
+            if (error != null)
+            {
+                TempData["Error"] = error;
+                return RedirectToAction("Create", new { clinicId });
+            }
+
+            TempData["Success"] = "Часът е запазен и чака потвърждение от клиниката.";
+            return RedirectToAction("Index");
         }
     }
 }

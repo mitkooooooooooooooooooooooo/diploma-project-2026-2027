@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VetDoc.Data;
 using VetDoc.Data.Models;
+using VetDoc.Services;
 
 namespace VetDoc
 {
@@ -19,6 +20,7 @@ namespace VetDoc
             builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
                 .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
+            builder.Services.AddScoped<AppointmentService>();
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();

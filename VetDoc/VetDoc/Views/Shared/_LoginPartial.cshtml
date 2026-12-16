@@ -10,6 +10,15 @@
         <a class="nav-link text-dark" asp-area="" asp-controller="Pets" asp-action="Index">Моите любимци</a>
     </li>
     <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Appointments" asp-action="Index">Моите часове</a>
+    </li>
+    @if (User.IsInRole("Admin"))
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">Админ панел</a>
+        </li>
+    }
+    <li class="nav-item">
         <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Профил">Здравей, @user?.FirstName @user?.LastName!</a>
     </li>
     <li class="nav-item">

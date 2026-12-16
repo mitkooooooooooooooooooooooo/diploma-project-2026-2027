@@ -152,6 +152,13 @@ namespace VetDoc.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "admin-1",
+                            RoleId = "1"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -175,7 +182,7 @@ namespace VetDoc.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("VetDoc.Models.ApplicationUser", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -248,9 +255,29 @@ namespace VetDoc.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "admin-1",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "admin-1-concurrency",
+                            Email = "doctor@vetdoc.bg",
+                            EmailConfirmed = true,
+                            FirstName = "Петър",
+                            LastName = "Петров",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "DOCTOR@VETDOC.BG",
+                            NormalizedUserName = "DOCTOR@VETDOC.BG",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDFoQPHRuaIetjN9Bz2Mav1vwWrL63ddMfaqx/11NoZ8qzkKmqMPE3ngRr0YR3PC1g==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "admin-1-security",
+                            TwoFactorEnabled = false,
+                            UserName = "doctor@vetdoc.bg"
+                        });
                 });
 
-            modelBuilder.Entity("VetDoc.Models.Appointment", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.Appointment", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -260,9 +287,6 @@ namespace VetDoc.Migrations
 
                     b.Property<int>("ClinicId")
                         .HasColumnType("int");
-
-                    b.Property<bool>("IsCancelled")
-                        .HasColumnType("bit");
 
                     b.Property<int>("PetId")
                         .HasColumnType("int");
@@ -277,6 +301,9 @@ namespace VetDoc.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("PetId");
@@ -285,12 +312,12 @@ namespace VetDoc.Migrations
 
                     b.HasIndex("ClinicId", "StartTime")
                         .IsUnique()
-                        .HasFilter("[IsCancelled] = 0");
+                        .HasFilter("[Status] <> 2");
 
                     b.ToTable("Appointments");
                 });
 
-            modelBuilder.Entity("VetDoc.Models.Clinic", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.Clinic", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -364,7 +391,7 @@ namespace VetDoc.Migrations
                         });
                 });
 
-            modelBuilder.Entity("VetDoc.Models.Pet", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.Pet", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -408,7 +435,7 @@ namespace VetDoc.Migrations
                     b.ToTable("Pets");
                 });
 
-            modelBuilder.Entity("VetDoc.Models.Service", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.Service", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -484,7 +511,7 @@ namespace VetDoc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("VetDoc.Models.ApplicationUser", null)
+                    b.HasOne("VetDoc.Data.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -493,7 +520,7 @@ namespace VetDoc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("VetDoc.Models.ApplicationUser", null)
+                    b.HasOne("VetDoc.Data.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -508,7 +535,7 @@ namespace VetDoc.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("VetDoc.Models.ApplicationUser", null)
+                    b.HasOne("VetDoc.Data.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -517,28 +544,28 @@ namespace VetDoc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("VetDoc.Models.ApplicationUser", null)
+                    b.HasOne("VetDoc.Data.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("VetDoc.Models.Appointment", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.Appointment", b =>
                 {
-                    b.HasOne("VetDoc.Models.Clinic", "Clinic")
+                    b.HasOne("VetDoc.Data.Models.Clinic", "Clinic")
                         .WithMany("Appointments")
                         .HasForeignKey("ClinicId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("VetDoc.Models.Pet", "Pet")
+                    b.HasOne("VetDoc.Data.Models.Pet", "Pet")
                         .WithMany("Appointments")
                         .HasForeignKey("PetId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("VetDoc.Models.Service", "Service")
+                    b.HasOne("VetDoc.Data.Models.Service", "Service")
                         .WithMany("Appointments")
                         .HasForeignKey("ServiceId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -551,9 +578,9 @@ namespace VetDoc.Migrations
                     b.Navigation("Service");
                 });
 
-            modelBuilder.Entity("VetDoc.Models.Pet", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.Pet", b =>
                 {
-                    b.HasOne("VetDoc.Models.ApplicationUser", "Owner")
+                    b.HasOne("VetDoc.Data.Models.ApplicationUser", "Owner")
                         .WithMany("Pets")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -562,22 +589,22 @@ namespace VetDoc.Migrations
                     b.Navigation("Owner");
                 });
 
-            modelBuilder.Entity("VetDoc.Models.ApplicationUser", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.ApplicationUser", b =>
                 {
                     b.Navigation("Pets");
                 });
 
-            modelBuilder.Entity("VetDoc.Models.Clinic", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.Clinic", b =>
                 {
                     b.Navigation("Appointments");
                 });
 
-            modelBuilder.Entity("VetDoc.Models.Pet", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.Pet", b =>
                 {
                     b.Navigation("Appointments");
                 });
 
-            modelBuilder.Entity("VetDoc.Models.Service", b =>
+            modelBuilder.Entity("VetDoc.Data.Models.Service", b =>
                 {
                     b.Navigation("Appointments");
                 });

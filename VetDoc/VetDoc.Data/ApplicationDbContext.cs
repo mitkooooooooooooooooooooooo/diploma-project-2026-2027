@@ -24,7 +24,7 @@ namespace VetDoc.Data
             builder.Entity<Appointment>()
                 .HasIndex(a => new { a.ClinicId, a.StartTime })
                 .IsUnique()
-                .HasFilter("[IsCancelled] = 0");
+                .HasFilter("[Status] <> 2");
 
             builder.Entity<Appointment>()
                 .HasOne(a => a.Clinic)
@@ -39,6 +39,7 @@ namespace VetDoc.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
             SeedRoles(builder);
+            SeedAdmin(builder);
             SeedClinics(builder);
             SeedServices(builder);
         }
@@ -48,6 +49,30 @@ namespace VetDoc.Data
             builder.Entity<IdentityRole>().HasData(
                 new IdentityRole { Id = "1", Name = "Admin", NormalizedName = "ADMIN", ConcurrencyStamp = "1" },
                 new IdentityRole { Id = "2", Name = "Client", NormalizedName = "CLIENT", ConcurrencyStamp = "2" }
+            );
+        }
+
+        private static void SeedAdmin(ModelBuilder builder)
+        {
+            builder.Entity<ApplicationUser>().HasData(
+                new ApplicationUser
+                {
+                    Id = "admin-1",
+                    UserName = "doctor@vetdoc.bg",
+                    NormalizedUserName = "DOCTOR@VETDOC.BG",
+                    Email = "doctor@vetdoc.bg",
+                    NormalizedEmail = "DOCTOR@VETDOC.BG",
+                    EmailConfirmed = true,
+                    FirstName = "Петър",
+                    LastName = "Петров",
+                    PasswordHash = "AQAAAAIAAYagAAAAEDFoQPHRuaIetjN9Bz2Mav1vwWrL63ddMfaqx/11NoZ8qzkKmqMPE3ngRr0YR3PC1g==",
+                    SecurityStamp = "admin-1-security",
+                    ConcurrencyStamp = "admin-1-concurrency"
+                }
+            );
+
+            builder.Entity<IdentityUserRole<string>>().HasData(
+                new IdentityUserRole<string> { UserId = "admin-1", RoleId = "1" }
             );
         }
 

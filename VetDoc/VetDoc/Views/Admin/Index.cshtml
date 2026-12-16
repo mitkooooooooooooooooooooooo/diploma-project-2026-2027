@@ -1,0 +1,49 @@
+@model List<VetDoc.Data.Models.Appointment>
+@{
+    ViewData["Title"] = "Админ панел";
+}
+
+<h2 class="mb-4">Админ панел – заявки за час</h2>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Няма заявки.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <tr>
+            <th>Дата и час</th>
+            <th>Клиника</th>
+            <th>Услуга</th>
+            <th>Любимец</th>
+            <th>Собственик</th>
+            <th>Причина</th>
+            <th>Статус</th>
+            <th></th>
+        </tr>
+        @foreach (var appointment in Model)
+        {
+            <tr>
+                <td>@appointment.StartTime.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@appointment.Clinic.Name</td>
+                <td>@appointment.Service.Name</td>
+                <td>@appointment.Pet.Name (@appointment.Pet.Species, @appointment.Pet.Weight кг)</td>
+                <td>@appointment.Pet.Owner.FirstName @appointment.Pet.Owner.LastName<br />@appointment.Pet.Owner.Email</td>
+                <td>@appointment.Reason</td>
+                <td><partial name="_StatusBadge" model="appointment.Status" /></td>
+                <td class="text-end">
+                    @if (appointment.Status == AppointmentStatus.Pending)
+                    {
+                        <form asp-action="Confirm" asp-route-id="@appointment.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-success btn-sm">Потвърди</button>
+                        </form>
+                        <form asp-action="Reject" asp-route-id="@appointment.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Откажи</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+}

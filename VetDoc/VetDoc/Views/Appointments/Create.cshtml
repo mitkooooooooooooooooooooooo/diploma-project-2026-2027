@@ -4,28 +4,41 @@
     var bulgarian = new CultureInfo("bg-BG");
     List<DateTime> busyTimes = ViewBag.BusyTimes;
     List<VetDoc.Data.Models.Pet> pets = ViewBag.Pets;
-    int? petId = ViewBag.PetId;
+    var canBook = pets.Count > 0;
 }
 
 <h2 class="mb-4">Запази час</h2>
 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
 <div class="row">
-    <div class="col-md-4 mb-4">
-        <form method="get">
+    <div class="col-md-4">
+        <form method="get" class="mb-3">
             <label class="form-label">Клиника</label>
-            <select class="form-select mb-3" name="clinicId" onchange="this.form.submit()">
+            <select class="form-select" name="clinicId" onchange="this.form.submit()">
                 @foreach (var clinic in ViewBag.Clinics)
                 {
                     <option value="@clinic.Id" selected="@(clinic.Id == ViewBag.ClinicId)">@clinic.Name</option>
                 }
             </select>
+        </form>
+    </div>
+</div>
 
+<form asp-action="Create" method="post">
+    <input type="hidden" name="clinicId" value="@ViewBag.ClinicId" />
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
             <label class="form-label">Любимец</label>
             @if (User.Identity?.IsAuthenticated != true)
             {
-                <p><a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Action("Create", "Appointments", new { clinicId = ViewBag.ClinicId })">Влезте в профила си</a>, за да изберете любимец.</p>
+                <p><a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Action("Create", "Appointments", new { clinicId = ViewBag.ClinicId })">Влезте в профила си</a>, за да запазите час.</p>
             }
-            else if (pets.Count == 0)
+            else if (!canBook)
             {
                 <p>Нямате добавен любимец. <a asp-controller="Pets" asp-action="Create">Добави любимец</a></p>
             }
@@ -34,60 +47,64 @@
                 <select class="form-select mb-3" name="petId">
                     @foreach (var pet in pets)
                     {
-                        <option value="@pet.Id" selected="@(pet.Id == petId)">@pet.Name (@pet.Species)</option>
+                        <option value="@pet.Id">@pet.Name (@pet.Species)</option>
                     }
                 </select>
             }
-        </form>
 
-        <div class="mb-3">
-            <label class="form-label">Услуга</label>
-            <select class="form-select">
-                @foreach (var service in ViewBag.Services)
-                {
-                    <option>@service.Name</option>
-                }
-            </select>
+            <div class="mb-3">
+                <label class="form-label">Услуга</label>
+                <select class="form-select" name="serviceId">
+                    @foreach (var service in ViewBag.Services)
+                    {
+                        <option value="@service.Id">@service.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Причина за посещението</label>
+                <textarea class="form-control" name="reason" rows="3" maxlength="300"></textarea>
+            </div>
+
+            <p class="text-muted">Изберете свободен час от графика, за да го запазите.</p>
         </div>
 
-        <div class="mb-3">
-            <label class="form-label">Причина за посещението</label>
-            <textarea class="form-control" rows="3"></textarea>
-        </div>
-
-        <button type="button" class="btn btn-primary w-100">Запази</button>
-    </div>
-
-    <div class="col-md-8">
-        <table class="table table-bordered text-center">
-            <tr>
-                <th>Час</th>
-                @for (int i = 0; i < 5; i++)
-                {
-                    var day = DateTime.Today.AddDays(i);
-                    <th>@day.ToString("dddd", bulgarian)<br />@day.ToString("dd.MM")</th>
-                }
-            </tr>
-            @for (var time = DateTime.Today.AddHours(9); time.Hour < 17; time = time.AddMinutes(30))
-            {
+        <div class="col-md-8">
+            <table class="table table-bordered text-center">
                 <tr>
-                    <td>@time.ToString("HH:mm")</td>
+                    <th>Час</th>
                     @for (int i = 0; i < 5; i++)
                     {
-                        var slot = time.AddDays(i);
-                        <td>
-                            @if (busyTimes.Contains(slot))
-                            {
-                                <button type="button" class="btn btn-secondary btn-sm" disabled>Зает</button>
-                            }
-                            else
-                            {
-                                <button type="button" class="btn btn-outline-success btn-sm">Свободен</button>
-                            }
-                        </td>
+                        var day = DateTime.Today.AddDays(i);
+                        <th>@day.ToString("dddd", bulgarian)<br />@day.ToString("dd.MM")</th>
                     }
                 </tr>
-            }
-        </table>
+                @for (var time = DateTime.Today.AddHours(9); time.Hour < 17; time = time.AddMinutes(30))
+                {
+                    <tr>
+                        <td>@time.ToString("HH:mm")</td>
+                        @for (int i = 0; i < 5; i++)
+                        {
+                            var slot = time.AddDays(i);
+                            <td>
+                                @if (busyTimes.Contains(slot))
+                                {
+                                    <button type="button" class="btn btn-secondary btn-sm" disabled>Зает</button>
+                                }
+                                else if (slot <= DateTime.Now)
+                                {
+                                    <button type="button" class="btn btn-light btn-sm" disabled>Изминал</button>
+                                }
+                                else
+                                {
+                                    <button type="submit" name="startTime" value="@slot.ToString("yyyy-MM-ddTHH:mm")" class="btn btn-outline-success btn-sm" disabled="@(!canBook)">Свободен</button>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </table>
+        </div>
     </div>
-</div>
+</form>
