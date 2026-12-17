@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37827.9 d17.14
+VisualStudioVersion = 17.14.37827.9
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetDoc", "VetDoc\VetDoc.csproj", "{D202CDFA-F3FA-441F-B19B-F24978B741BD}"
 EndProject
@@ -10,6 +10,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetDoc.Data", "VetDoc.Data\VetDoc.Data.csproj", "{2B302307-8807-4D06-8B99-9A97B8B175E1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetDoc.Services", "VetDoc.Services\VetDoc.Services.csproj", "{F8AF0C06-794E-4B79-84EE-76398D49ACBF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetDoc.Tests", "VetDoc.Tests\VetDoc.Tests.csproj", "{9400C407-095E-4600-B081-2272E5B95D8A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +35,10 @@ Global
 		{F8AF0C06-794E-4B79-84EE-76398D49ACBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F8AF0C06-794E-4B79-84EE-76398D49ACBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F8AF0C06-794E-4B79-84EE-76398D49ACBF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9400C407-095E-4600-B081-2272E5B95D8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9400C407-095E-4600-B081-2272E5B95D8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9400C407-095E-4600-B081-2272E5B95D8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9400C407-095E-4600-B081-2272E5B95D8A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
